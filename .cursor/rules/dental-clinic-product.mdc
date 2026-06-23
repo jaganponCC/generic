@@ -1,0 +1,35 @@
+---
+description: Khincha Dental Centre — product scope and what to exclude
+alwaysApply: true
+---
+
+# Dental Clinic Product Only
+
+This repository is **Khincha Dental Centre** — an outpatient **dental clinic** management system, not a general hospital HMS.
+
+## In scope
+- Appointments, OPD queue, patient records, dental consultations (diagnosis, treatment, teeth affected, next steps)
+- Treatment catalog & pricing (`operation_costs` in billing_config)
+- Billing, invoices, payments, front desk
+- Dental imaging/lab orders (IOPA, OPG, CBCT, crown/denture lab cases)
+- Inventory & procurement for dental supplies
+- Roles: clinic admin, clinic manager, dentist, dental assistant, front desk, dental lab, dispensary, patient, vendor
+
+## Out of scope — do not add or expand
+- Inpatient wards, ICU, beds, admissions, nurse daily ward charges
+- Non-dental specialties (cardiology, oncology, general medicine, etc.)
+- Hospital SOAP/ICD-10/discharge workflows as primary UX
+- Acute care vitals scoring (NEWS), SBAR inpatient handoffs
+- Generic hospital lab panels (CBC, lipid profile, etc.)
+
+## Source of truth
+- Backend catalog: `backend/services/dental_domain.py`
+- Expert AI personas: `backend/services/dental_expert_prompts.py`
+- Public API: `GET /api/public/dental-catalog`
+- Frontend mirror: `frontend/src/config/dentalDomain.js`
+
+When seeding or demo data, use `@clinic.com` emails and dental specializations only.
+
+## Deployment
+
+**Production runs in Docker only** (Docker Compose: frontend nginx + backend + Postgres). Prefer container-relevant URLs and env vars; avoid assuming non-container production hosts.

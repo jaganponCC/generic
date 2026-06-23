@@ -1,0 +1,33 @@
+---
+description: Offline-first local STT/TTS — faster-whisper and kokoro-onnx only
+globs: backend/services/local_voice_service.py,backend/services/voice_stream_service.py,backend/models/voice/**/*
+alwaysApply: false
+---
+
+# Local STT & TTS Engineering Rules
+
+100% data privacy and offline-first execution for voice code in this project. **Zero** cloud STT/TTS inference in files matching this rule (`openai`, `elevenlabs`, Google Cloud Speech for transcribe/synthesize).
+
+## Core stack
+
+### STT — `faster-whisper`
+- Default: `base` or `small`, `device="cpu"`, `compute_type="int8"`
+- Use `WhisperModel` from `faster_whisper`
+
+### TTS — `kokoro-onnx`
+- Use `Kokoro` with `kokoro-v1.0.onnx` + `voices-v1.0.bin` under `backend/models/voice/`
+- Write audio with `soundfile`; do not use `transformers` VitsModel / Facebook MMS for new code
+
+### Audio streams
+- `sounddevice` or `pyaudio` for mic/speaker
+- Optional `silero-vad` for real-time streaming (skip silence before Whisper)
+
+## Restrictions
+- Never `import openai` or `import elevenlabs` for voice I/O
+- No network fetch per inference call
+- Default CPU unless user requests CUDA
+- Close `sounddevice` streams on exit; use numpy arrays safely
+
+## Service entry point
+- Implement in `backend/services/local_voice_service.py` (`LocalVoiceService`)
+- See `.github/agents/11-local-voice-offline-agent.md` for env vars and setup

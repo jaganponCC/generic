@@ -1,0 +1,25 @@
+---
+description: Senior dental clinical & business expert personas for AI features
+globs: backend/services/dental_*.py,backend/services/role_prompts.py,backend/routes/doctor_routes.py
+alwaysApply: false
+---
+
+# Dental Expert Agents
+
+Four expert personas are defined in `dental_expert_prompts.py`:
+
+| ID | Persona | Use when |
+|----|---------|----------|
+| `dental_doctor` | Senior general dentist (25+ yrs) | Diagnosis, restorative, preventive, FDI charting |
+| `dental_surgeon` | Oral & maxillofacial surgeon | Extractions, impactions, implants, surgical risk |
+| `dental_consultant` | Treatment planning lead | Phased plans, multi-specialty sequencing, options |
+| `clinic_business` | Clinic operations advisor | Pricing, inventory, billing KPIs, market trends |
+
+## API
+- `POST /api/doctor/ai/expert` with `{ expert_type, message, context? }`
+- Doctor role default AI uses combined consultant + general dentist prompts via `get_doctor_prompt()`.
+
+## Pricing & treatments
+Use `dental_domain.DENTAL_TREATMENT_CATALOG` as reference bands; live prices come from admin `billing_config.operation_costs`.
+
+Do not reference hospital wards, bed occupancy, or non-dental departments in expert responses.

@@ -1,0 +1,44 @@
+# Core API Framework & Serving
+Flask
+Flask-Cors
+# Async WebSockets & SocketIO (Real-time updates)
+Flask-SocketIO
+python-engineio
+python-socketio
+
+# PostgreSQL / SQLAlchemy
+sqlalchemy
+psycopg2-binary
+# Security, Environment, Authentication
+Flask-Bcrypt
+Flask-JWT-Extended
+bcrypt
+PyJWT
+python-dotenv
+# Mail & Form Parsing
+python-multipart
+# External API Integrations (WhatsApp, LLM, etc.)
+requests
+groq
+# Voice & Audio Processing
+SpeechRecognition
+soundfile
+# Optional: server-side mic only (browser clinical notes do NOT need this)
+# sounddevice
+numpy
+# Offline STT/TTS (see .github/agents/11-local-voice-offline-agent.md)
+faster-whisper>=1.0.0
+kokoro-onnx>=0.4.0
+onnxruntime>=1.16.0
+# torch — optional CUDA for whisper; faster-whisper runs CPU-only without it
+torch
+# Audio format conversion
+pydub
+# Real-Time Voice Bot (Twilio + WebSocket)
+flask-sock
+twilio
+# Google Calendar API
+google-api-python-client
+google-auth
+# Background Scheduler
+APScheduler
